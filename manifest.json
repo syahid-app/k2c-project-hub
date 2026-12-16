@@ -1,0 +1,18 @@
+{
+  "name": "K2C Project Hub - Manajemen Proyek & Intake Klien",
+  "short_name": "K2C Hub",
+  "description": "Dashboard Manajemen Proyek & Intake Klien Resmi K2C KOMPUTINDO",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#0f172a",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>K2C Project Hub | Manajemen Proyek & Intake Klien</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    body { background-color: #090d16; color: #f1f5f9; font-family: system-ui, -apple-system, sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- ==================== KONFIGURASI UTAMA ==================== -->
+  <script>
+    const CONFIG = {
+      GAS_API_URL: "GAS_API_URL: "https://script.google.com/macros/s/PASTE_DEPLOYMENT_ID_DISINI/exec",",
+      GAS_API_KEY: "K2C_SECRET_2026_X99",
+      ADMIN_PIN: "202600"
+    };
+  </script>
+
+  <!-- ==================== HALAMAN LOGIN ==================== -->
+  <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950">
+    <div class="w-full max-w-md bg-slate-900/90 border border-slate-800 rounded-2xl p-8 shadow-2xl">
+      <div class="flex flex-col items-center text-center mb-8">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center mb-4">
+          <i data-lucide="terminal" class="w-7 h-7 text-emerald-400"></i>
+        </div>
+        <h1 class="text-xl font-bold tracking-tight text-white">K2C KOMPUTINDO</h1>
+        <p class="text-sm text-slate-400 mt-1">Project Hub & Client Intake Portal</p>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-5">
+        <div>
+          <label class="block text-xs font-medium uppercase tracking-wider text-slate-400 mb-2">PIN Akses Administrator</label>
+          <div class="relative">
+            <i data-lucide="lock" class="w-4 h-4 text-slate-500 absolute left-3.5 top-3.5"></i>
+            <input id="pinInput" type="password" inputmode="numeric" placeholder="Masukkan PIN..." required
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-3 text-white placeholder-slate-600 focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+        <div id="loginError" class="hidden flex items-center gap-2 text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-lg p-3">
+          <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+          <span>PIN Akses salah. Silakan periksa kembali.</span>
+        </div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition">
+          <i data-lucide="shield-check" class="w-5 h-5"></i>
+          Masuk ke Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== DASHBOARD UTAMA ==================== -->
+  <div id="dashboardApp" class="hidden pb-12">
+    <header class="sticky top-0 z-30 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center">
+            <i data-lucide="terminal" class="w-5 h-5 text-emerald-400"></i>
+          </div>
+          <div>
+            <h1 class="text-base font-bold text-white leading-tight">K2C Project Hub</h1>
+            <p class="text-[11px] text-slate-400">K2C KOMPUTINDO • Client Intake & Operations</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button onclick="fetchDashboardData()" id="refreshBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition" title="Refresh Data">
+            <i data-lucide="refresh-cw" id="refreshIcon" class="w-4 h-4"></i>
+          </button>
+          <button onclick="openNewModal()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs sm:text-sm font-semibold text-white flex items-center gap-1.5 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Proyek Manual</span>
+          </button>
+          <button onclick="handleLogout()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-400 text-slate-400 transition" title="Keluar">
+            <i data-lucide="log-out" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+      <div id="errorBanner" class="hidden mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"></div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Proyek Masuk</p>
+            <p id="kpiTotal" class="text-2xl font-bold text-white mt-2">0</p>
+            <p class="text-xs text-slate-500 mt-1">Seluruh rekaman intake</p>
+          </div>
+          <div class="p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-lg">
+            <i data-lucide="folder-kanban" class="w-5 h-5 text-blue-400"></i>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Proyek Mendesak</p>
+            <div class="flex items-center gap-2 mt-2">
+              <p id="kpiUrgent" class="text-2xl font-bold text-rose-400">0</p>
+              <span id="urgentBadge" class="hidden text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Prioritas</span>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Target &lt; 2 Minggu / Urgent</p>
+          </div>
+          <div class="p-2.5 bg-rose-500/10 border border-rose-500/20 rounded-lg">
+            <i data-lucide="flame" class="w-5 h-5 text-rose-400"></i>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Aktif Dikerjakan</p>
+            <p id="kpiActive" class="text-2xl font-bold text-amber-400 mt-2">0</p>
+            <p class="text-xs text-slate-500 mt-1">Survei, SPK, Dev & UAT</p>
+          </div>
+          <div class="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg">
+            <i data-lucide="activity" class="w-5 h-5 text-amber-400"></i>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
+          <div>
+            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Nilai Kontrak / Masuk</p>
+            <p id="kpiContract" class="text-lg font-bold text-emerald-400 mt-2">Rp 0</p>
+            <p class="text-xs text-slate-400 mt-1">Est. Terbayar: <span id="kpiPaid" class="text-emerald-300 font-medium">Rp 0</span></p>
+          </div>
+          <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+            <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-5 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-3"></i>
+            <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Cari ID, Instansi, Penanggung Jawab, Developer..."
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          </div>
+          <div class="md:col-span-2">
+            <select id="statusFilter" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+              <option value="ALL">Semua Status</option>
+              <option value="Baru Masuk">Baru Masuk</option>
+              <option value="Survei / Analisis">Survei / Analisis</option>
+              <option value="Penawaran / SPK">Penawaran / SPK</option>
+              <option value="Proses Pengerjaan">Proses Pengerjaan</option>
+              <option value="Revisi / UAT">Revisi / UAT</option>
+              <option value="Selesai">Selesai</option>
+              <option value="Batal">Batal</option>
+            </select>
+          </div>
+          <div class="md:col-span-2">
+            <select id="paymentFilter" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+              <option value="ALL">Semua Pembayaran</option>
+              <option value="Belum DP">Belum DP</option>
+              <option value="DP 50%">DP 50%</option>
+              <option value="Termin">Termin</option>
+              <option value="Lunas">Lunas</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="categoryFilter" onchange="applyFilters()" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+              <option value="ALL">Semua Kategori Sistem</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="hidden lg:block bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                <th class="py-3.5 px-4">ID & Tanggal</th>
+                <th class="py-3.5 px-4">Klien / Instansi</th>
+                <th class="py-3.5 px-4">Kategori & Paket</th>
+                <th class="py-3.5 px-4">Status Proyek</th>
+                <th class="py-3.5 px-4">Kontrak & Bayar</th>
+                <th class="py-3.5 px-4">Developer</th>
+                <th class="py-3.5 px-4 text-right">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="desktopTableBody" class="divide-y divide-slate-800/80 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="mobileCardList" class="lg:hidden space-y-4"></div>
+    </main>
+  </div>
+
+  <!-- ==================== MODAL DETAIL & EDIT PROYEK ==================== -->
+  <div id="editModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/95">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span id="modalIdBadge" class="text-xs font-mono font-bold px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"></span>
+            <span id="modalDateText" class="text-xs text-slate-400"></span>
+          </div>
+          <h2 id="modalInstansiText" class="text-lg font-bold text-white mt-1.5"></h2>
+          <p id="modalPjText" class="text-xs text-slate-400"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-400 border border-emerald-500/30 transition" title="WhatsApp Klien">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </a>
+          <button onclick="closeEditModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex border-b border-slate-800 bg-slate-950/50 px-6">
+        <button id="tabManageBtn" onclick="switchTab('manage')" class="flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-emerald-500 text-emerald-400 transition">
+          <i data-lucide="sliders" class="w-4 h-4"></i> Update Manajemen Proyek
+        </button>
+        <button id="tabIntakeBtn" onclick="switchTab('intake')" class="flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
+          <i data-lucide="file-text" class="w-4 h-4"></i> Detail Lengkap Intake (<span id="intakeCount">0</span>)
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1">
+        <form id="tabManageContent" onsubmit="saveProjectUpdate(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">Status Proyek</label>
+              <select id="editStatusProyek" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                <option value="Baru Masuk">Baru Masuk</option>
+                <option value="Survei / Analisis">Survei / Analisis</option>
+                <option value="Penawaran / SPK">Penawaran / SPK</option>
+                <option value="Proses Pengerjaan">Proses Pengerjaan</option>
+                <option value="Revisi / UAT">Revisi / UAT</option>
+                <option value="Selesai">Selesai</option>
+                <option value="Batal">Batal</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">Status Pembayaran</label>
+              <select id="editStatusBayar" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white">
+                <option value="Belum DP">Belum DP</option>
+                <option value="DP 50%">DP 50%</option>
+                <option value="Termin">Termin</option>
+                <option value="Lunas">Lunas</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">
+                Nominal Kontrak (Rp) — <span id="nominalPreview" class="text-emerald-400 font-semibold">Rp 0</span>
+              </label>
+              <input id="editNominal" oninput="updateNominalPreview()" type="number" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-400 mb-1.5">Developer / Tim Pelaksana</label>
+              <input id="editDeveloper" type="text" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Ringkasan Proyek & Catatan Teknis (Kolom M:N)</label>
+            <textarea id="editRingkasan" rows="6" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-200 leading-relaxed"></textarea>
+          </div>
+          <div id="saveSuccessMsg" class="hidden text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3">
+            Perubahan berhasil disimpan ke Google Spreadsheet!
+          </div>
+          <div class="pt-2 flex justify-end gap-3">
+            <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-sm text-slate-300">Batal</button>
+            <button type="submit" id="saveBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white">Simpan Perubahan</button>
+          </div>
+        </form>
+
+        <div id="tabIntakeContent" class="hidden space-y-3"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL PROYEK MANUAL ==================== -->
+  <div id="newModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl w-full max-w-xl max-h-[90vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
+        <h2 class="text-base font-bold text-white">Tambah Proyek Manual (Non-Form)</h2>
+        <button onclick="closeNewModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <form onsubmit="createManualProject(event)" class="p-6 space-y-4 overflow-y-auto">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Penanggung Jawab & Jabatan *</label>
+            <input id="newPj" required type="text" placeholder="Budi Santoso (Direktur)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Instansi / Nama Usaha *</label>
+            <input id="newInstansi" required type="text" placeholder="PT Maju Jaya / Desa..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">No. WhatsApp Klien *</label>
+            <input id="newWa" required type="text" placeholder="081234567890" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Kategori Sistem</label>
+            <input id="newKategori" type="text" value="Website Company Profile" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Paket & Target Waktu</label>
+            <input id="newPaket" type="text" value="Profesional | 2 Minggu" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Nominal Kontrak (Rp)</label>
+            <input id="newNominal" type="number" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Developer / Tim Pelaksana</label>
+          <input id="newDev" type="text" value="-" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ringkasan Kebutuhan Proyek</label>
+          <textarea id="newRingkasan" rows="3" placeholder="Catatan ruang lingkup proyek..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white"></textarea>
+        </div>
+        <div class="pt-2 flex justify-end gap-3">
+          <button type="button" onclick="closeNewModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-sm text-slate-300">Batal</button>
+          <button type="submit" id="createBtn" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white">Simpan Proyek</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== LOGIKA JAVASCRIPT ==================== -->
+  <script>
+    let allProjects = [];
+    let currentEditingId = null;
+
+    function formatRupiah(num) {
+      return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(num || 0);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      }
+      if (localStorage.getItem('k2c_admin_auth') === 'true') {
+        showDashboard();
+      }
+    });
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('pinInput').value;
+      if (input === CONFIG.ADMIN_PIN) {
+        localStorage.setItem('k2c_admin_auth', 'true');
+        showDashboard();
+      } else {
+        document.getElementById('loginError').classList.remove('hidden');
+        document.getElementById('pinInput').value = '';
+      }
+    }
+
+    function handleLogout() {
+      localStorage.removeItem('k2c_admin_auth');
+      document.getElementById('dashboardApp').classList.add('hidden');
+      document.getElementById('loginScreen').classList.remove('hidden');
+    }
+
+    function showDashboard() {
+      document.getElementById('loginScreen').classList.add('hidden');
+      document.getElementById('dashboardApp').classList.remove('hidden');
+      fetchDashboardData();
+    }
+
+    async function fetchDashboardData() {
+      const icon = document.getElementById('refreshIcon');
+      const errBanner = document.getElementById('errorBanner');
+      icon.classList.add('animate-spin');
+      errBanner.classList.add('hidden');
+
+      try {
+        const url = `${CONFIG.GAS_API_URL}?action=getDashboardData&apiKey=${encodeURIComponent(CONFIG.GAS_API_KEY)}`;
+        const res = await fetch(url);
+        const json = await res.json();
+
+        if (json.status === 'success') {
+          allProjects = json.data || [];
+          document.getElementById('kpiTotal').textContent = json.kpi.totalProjects;
+          document.getElementById('kpiUrgent').textContent = json.kpi.urgentProjects;
+          document.getElementById('kpiActive').textContent = json.kpi.activeProjects;
+          document.getElementById('kpiContract').textContent = formatRupiah(json.kpi.totalContractValue);
+          document.getElementById('kpiPaid').textContent = formatRupiah(json.kpi.totalPaidOrDpValue);
+
+          if (json.kpi.urgentProjects > 0) {
+            document.getElementById('urgentBadge').classList.remove('hidden');
+          } else {
+            document.getElementById('urgentBadge').classList.add('hidden');
+          }
+
+          populateCategoryDropdown();
+          applyFilters();
+        } else {
+          errBanner.textContent = json.message || 'Gagal memuat data dari GAS.';
+          errBanner.classList.remove('hidden');
+        }
+      } catch (e) {
+        errBanner.textContent = 'Gagal terhubung ke GAS API. Pastikan URL Deployment Web App sudah benar.';
+        errBanner.classList.remove('hidden');
+      } finally {
+        icon.classList.remove('animate-spin');
+      }
+    }
+
+    function populateCategoryDropdown() {
+      const select = document.getElementById('categoryFilter');
+      const current = select.value;
+      const cats = [...new Set(allProjects.map(p => p.kategori).filter(Boolean))];
+      select.innerHTML = '<option value="ALL">Semua Kategori Sistem</option>' +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join('');
+      if (cats.includes(current)) select.value = current;
+    }
+
+    function getStatusBadge(st) {
+      const map = {
+        'Baru Masuk': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        'Survei / Analisis': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        'Penawaran / SPK': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        'Proses Pengerjaan': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Revisi / UAT': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        'Selesai': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        'Batal': 'bg-rose-500/15 text-rose-300 border-rose-500/30'
+      };
+      return map[st] || 'bg-slate-800 text-slate-300 border-slate-700';
+    }
+
+    function getPayBadge(pay) {
+      if (pay === 'Lunas') return 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+      if (pay === 'DP 50%' || pay === 'Termin') return 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+      return 'bg-slate-800 text-slate-400 border-slate-700';
+    }
+
+    function getWaUrl(p) {
+      const digits = String(p.noWa || '').replace(/[^0-9]/g, '');
+      const text = encodeURIComponent(`Halo ${p.penanggungJawab},\n\nTerima kasih telah mengisi formulir kebutuhan sistem untuk *${p.instansi}* di *K2C KOMPUTINDO* (ID Proyek: *${p.idProyek}*).\n\nTim kami sedang meninjau detail *${p.kategori}* Anda dan segera menjadwalkan diskusi teknis.`);
+      return `https://wa.me/${digits}?text=${text}`;
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const st = document.getElementById('statusFilter').value;
+      const py = document.getElementById('paymentFilter').value;
+      const ct = document.getElementById('categoryFilter').value;
+
+      const filtered = allProjects.filter(p => {
+        const matchSt = st === 'ALL' || p.statusProyek === st;
+        const matchPy = py === 'ALL' || p.statusPembayaran === py;
+        const matchCt = ct === 'ALL' || p.kategori === ct;
+        const matchQ = !q ||
+          p.idProyek.toLowerCase().includes(q) ||
+          p.instansi.toLowerCase().includes(q) ||
+          p.penanggungJawab.toLowerCase().includes(q) ||
+          p.developer.toLowerCase().includes(q);
+        return matchSt && matchPy && matchCt && matchQ;
+      });
+
+      renderProjects(filtered);
+    }
+
+    function renderProjects(list) {
+      const tbody = document.getElementById('desktopTableBody');
+      const mobile = document.getElementById('mobileCardList');
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-slate-400">Tidak ada proyek ditemukan.</td></tr>';
+        mobile.innerHTML = '<div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center text-slate-400 text-sm">Tidak ada proyek ditemukan.</div>';
+        return;
+      }
+
+      tbody.innerHTML = list.map(p => `
+        <tr class="hover:bg-slate-800/40 transition">
+          <td class="py-4 px-4 align-top">
+            <div class="flex items-center gap-1.5">
+              <span class="font-mono text-xs font-bold text-emerald-400">${escapeHtml(p.idProyek)}</span>
+              ${p.isUrgent ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">URGENT</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-500 mt-1">${escapeHtml(p.tanggalMasuk)}</p>
+          </td>
+          <td class="py-4 px-4 align-top">
+            <p class="font-semibold text-white">${escapeHtml(p.instansi)}</p>
+            <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(p.penanggungJawab)}</p>
+            <p class="text-xs font-mono text-slate-500 mt-0.5">${escapeHtml(p.noWa)}</p>
+          </td>
+          <td class="py-4 px-4 align-top max-w-xs">
+            <p class="text-xs font-medium text-slate-200">${escapeHtml(p.kategori)}</p>
+            <p class="text-xs text-slate-400 mt-1">${escapeHtml(p.paketTarget)}</p>
+          </td>
+          <td class="py-4 px-4 align-top">
+            <span class="inline-block text-xs font-medium px-2.5 py-1 rounded-full border ${getStatusBadge(p.statusProyek)}">${escapeHtml(p.statusProyek)}</span>
+          </td>
+          <td class="py-4 px-4 align-top">
+            <p class="font-semibold text-slate-200">${formatRupiah(p.nominalKontrak)}</p>
+            <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded mt-1 border ${getPayBadge(p.statusPembayaran)}">${escapeHtml(p.statusPembayaran)}</span>
+          </td>
+          <td class="py-4 px-4 align-top"><span class="text-xs text-slate-300">${escapeHtml(p.developer)}</span></td>
+          <td class="py-4 px-4 align-top text-right">
+            <div class="flex items-center justify-end gap-2">
+              ${p.noWa && p.noWa !== '-' ? `<a href="${getWaUrl(p)}" target="_blank" class="p-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>` : ''}
+              <button onclick="openEditModal('${escapeHtml(p.idProyek)}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-white">Detail / Edit</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+
+      mobile.innerHTML = list.map(p => `
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-emerald-400">${escapeHtml(p.idProyek)}</span>
+                ${p.isUrgent ? '<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">URGENT</span>' : ''}
+              </div>
+              <h3 class="text-base font-bold text-white mt-1">${escapeHtml(p.instansi)}</h3>
+              <p class="text-xs text-slate-400">${escapeHtml(p.penanggungJawab)}</p>
+            </div>
+            <span class="text-[11px] font-medium px-2.5 py-1 rounded-full border shrink-0 ${getStatusBadge(p.statusProyek)}">${escapeHtml(p.statusProyek)}</span>
+          </div>
+          <div class="bg-slate-950/70 rounded-xl p-3 text-xs space-y-1.5 border border-slate-800/80">
+            <div class="flex justify-between"><span class="text-slate-500">Kategori:</span><span class="text-slate-200 font-medium text-right">${escapeHtml(p.kategori)}</span></div>
+            <div class="flex justify-between"><span class="text-slate-500">Paket & Target:</span><span class="text-slate-300 text-right">${escapeHtml(p.paketTarget)}</span></div>
+            <div class="flex justify-between items-center pt-1 border-t border-slate-800/60">
+              <span class="font-semibold text-emerald-400">${formatRupiah(p.nominalKontrak)}</span>
+              <span class="text-[10px] px-2 py-0.5 rounded border ${getPayBadge(p.statusPembayaran)}">${escapeHtml(p.statusPembayaran)}</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-1">
+            <span class="text-xs text-slate-400">${escapeHtml(p.tanggalMasuk)} • Dev: ${escapeHtml(p.developer)}</span>
+            <div class="flex items-center gap-2">
+              ${p.noWa && p.noWa !== '-' ? `<a href="${getWaUrl(p)}" target="_blank" class="p-2 rounded-xl bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"><i data-lucide="message-circle" class="w-4 h-4"></i></a>` : ''}
+              <button onclick="openEditModal('${escapeHtml(p.idProyek)}')" class="px-3.5 py-2 rounded-xl bg-slate-800 text-xs font-semibold text-white">Kelola</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function openEditModal(idProyek) {
+      const p = allProjects.find(item => item.idProyek === idProyek);
+      if (!p) return;
+      currentEditingId = p.idProyek;
+
+      document.getElementById('modalIdBadge').textContent = p.idProyek;
+      document.getElementById('modalDateText').textContent = 'Masuk: ' + p.tanggalMasuk;
+      document.getElementById('modalInstansiText').textContent = p.instansi;
+      document.getElementById('modalPjText').textContent = p.penanggungJawab;
+      document.getElementById('modalWaBtn').href = getWaUrl(p);
+
+      document.getElementById('editStatusProyek').value = p.statusProyek;
+      document.getElementById('editStatusBayar').value = p.statusPembayaran;
+      document.getElementById('editNominal').value = p.nominalKontrak || 0;
+      document.getElementById('editDeveloper').value = p.developer || '-';
+      document.getElementById('editRingkasan').value = p.ringkasanProyek || '';
+      updateNominalPreview();
+
+      const details = p.intakeDetails || [];
+      document.getElementById('intakeCount').textContent = details.length;
+      const intakeContainer = document.getElementById('tabIntakeContent');
+      if (details.length === 0) {
+        intakeContainer.innerHTML = '<p class="text-center py-8 text-sm text-slate-400">Proyek manual atau belum ada data detail Form.</p>';
+      } else {
+        intakeContainer.innerHTML = details.map(d => {
+          const valHtml = escapeHtml(d.value).replace(/(https?:\/\/[^\s,]+)/g, '<a href="$1" target="_blank" class="text-emerald-400 underline break-all">Buka Lampiran / Link</a>');
+          return `<div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4"><p class="text-xs text-slate-400 mb-1">${escapeHtml(d.label)}</p><div class="text-sm text-slate-100 whitespace-pre-line">${valHtml}</div></div>`;
+        }).join('');
+      }
+
+      document.getElementById('saveSuccessMsg').classList.add('hidden');
+      switchTab('manage');
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      currentEditingId = null;
+    }
+
+    function switchTab(tab) {
+      const mBtn = document.getElementById('tabManageBtn');
+      const iBtn = document.getElementById('tabIntakeBtn');
+      const mContent = document.getElementById('tabManageContent');
+      const iContent = document.getElementById('tabIntakeContent');
+
+      if (tab === 'manage') {
+        mBtn.className = 'flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-emerald-500 text-emerald-400';
+        iBtn.className = 'flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-400';
+        mContent.classList.remove('hidden');
+        iContent.classList.add('hidden');
+      } else {
+        iBtn.className = 'flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-emerald-500 text-emerald-400';
+        mBtn.className = 'flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-400';
+        iContent.classList.remove('hidden');
+        mContent.classList.add('hidden');
+      }
+    }
+
+    function updateNominalPreview() {
+      const val = Number(document.getElementById('editNominal').value) || 0;
+      document.getElementById('nominalPreview').textContent = formatRupiah(val);
+    }
+
+    async function saveProjectUpdate(e) {
+      e.preventDefault();
+      if (!currentEditingId) return;
+      const btn = document.getElementById('saveBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(CONFIG.GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            apiKey: CONFIG.GAS_API_KEY,
+            action: 'updateProject',
+            idProyek: currentEditingId,
+            statusProyek: document.getElementById('editStatusProyek').value,
+            nominalKontrak: Number(document.getElementById('editNominal').value) || 0,
+            statusPembayaran: document.getElementById('editStatusBayar').value,
+            developer: document.getElementById('editDeveloper').value,
+            ringkasanProyek: document.getElementById('editRingkasan').value
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          document.getElementById('saveSuccessMsg').classList.remove('hidden');
+          setTimeout(() => { closeEditModal(); fetchDashboardData(); }, 700);
+        } else {
+          alert('Gagal menyimpan: ' + json.message);
+        }
+      } catch (err) {
+        alert('Error koneksi ke GAS API.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Perubahan';
+      }
+    }
+
+    function openNewModal() { document.getElementById('newModal').classList.remove('hidden'); }
+    function closeNewModal() { document.getElementById('newModal').classList.add('hidden'); }
+
+    async function createManualProject(e) {
+      e.preventDefault();
+      const btn = document.getElementById('createBtn');
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+
+      try {
+        const res = await fetch(CONFIG.GAS_API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            apiKey: CONFIG.GAS_API_KEY,
+            action: 'createManualProject',
+            penanggungJawab: document.getElementById('newPj').value,
+            instansi: document.getElementById('newInstansi').value,
+            noWa: document.getElementById('newWa').value,
+            kategori: document.getElementById('newKategori').value,
+            paketTarget: document.getElementById('newPaket').value,
+            nominalKontrak: Number(document.getElementById('newNominal').value) || 0,
+            developer: document.getElementById('newDev').value,
+            ringkasanProyek: document.getElementById('newRingkasan').value
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          closeNewModal();
+          fetchDashboardData();
+        } else {
+          alert('Gagal: ' + json.message);
+        }
+      } catch (err) {
+        alert('Error koneksi ke GAS API.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Proyek';
+      }
+    }
+  </script>
+</body>
+</html>
