@@ -55,13 +55,13 @@
 </head>
 <body class="min-h-screen antialiased grid-bg selection:bg-emerald-500/30 selection:text-emerald-200">
 
- <!-- ==================== KONFIGURASI UTAMA ==================== -->
+  <!-- ==================== KONFIGURASI UTAMA ==================== -->
   <script>
     const CONFIG = {
       GAS_API_URL: "https://script.google.com/macros/s/AKfycbz9WhIHOkYhxMrATnlswMC86nGW2HhrUWmrmt2HZuVdQjJMG0YeqvPOLGlM0NCfB2_a/exec",
       GAS_API_KEY: "K2C_SECRET_2026_X99",
       ADMIN_PIN: "202600",
-      CLIENT_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSfuSH7CFaArKm4BbK242_qqxey4LVQL1Dx_RZ-XJIWALld6SA/viewform"
+      CLIENT_FORM_URL: "https://docs.google.com/forms/d/e/1FAIpQLSfuSH7CFaArKm4BbK242_qqxey4LVQL1Dx_RZ-XJIWAl1d6SA/viewform"
     };
   </script>
 
@@ -131,7 +131,6 @@
 
   <!-- ==================== DASHBOARD UTAMA (FULL-WIDTH DESKTOP) ==================== -->
   <div id="dashboardApp" class="hidden pb-14">
-    <!-- Top Glass Navbar (Full Width) -->
     <header class="sticky top-0 z-30 glass-panel border-b border-slate-800/80">
       <div class="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-10 h-16 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -179,7 +178,6 @@
       </div>
     </header>
 
-    <!-- Main Content Container (Full Width Desktop) -->
     <main class="w-full max-w-[1920px] mx-auto px-4 sm:px-6 lg:px-10 pt-6">
       <div id="errorBanner" class="hidden mb-6 p-4 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-200 text-sm"></div>
 
@@ -259,7 +257,7 @@
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
           <div class="md:col-span-5 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-3"></i>
-            <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Cari ID, Instansi, Domain, Akun, Developer..."
+            <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Cari ID, Instansi, Domain, Akun, Keterangan, Developer..."
               class="w-full bg-slate-950/90 border border-slate-800 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition" />
           </div>
           <div class="md:col-span-2">
@@ -291,19 +289,20 @@
         </div>
       </div>
 
-      <!-- Desktop Table (Full-Width Proportions) -->
+      <!-- Desktop Table (Termasuk Kolom Keterangan) -->
       <div class="hidden lg:block glass-panel rounded-2xl overflow-hidden shadow-2xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
               <tr class="bg-slate-950/90 border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                <th class="py-4 px-5 w-[13%]">ID & Tanggal</th>
-                <th class="py-4 px-5 w-[24%]">Klien / Instansi</th>
-                <th class="py-4 px-5 w-[20%]">Info & Aset Tambahan</th>
-                <th class="py-4 px-5 w-[16%]">Status & Target</th>
-                <th class="py-4 px-5 w-[12%]">Kontrak & Biaya</th>
-                <th class="py-4 px-5 w-[7%]">Developer</th>
-                <th class="py-4 px-5 w-[8%] text-right">Aksi</th>
+                <th class="py-4 px-4 w-[11%]">ID & Tanggal</th>
+                <th class="py-4 px-4 w-[20%]">Klien / Instansi</th>
+                <th class="py-4 px-4 w-[17%]">Info & Aset Tambahan</th>
+                <th class="py-4 px-4 w-[14%]">Status & Target</th>
+                <th class="py-4 px-4 w-[11%]">Kontrak & Biaya</th>
+                <th class="py-4 px-4 w-[7%]">Developer</th>
+                <th class="py-4 px-4 w-[12%]">Keterangan</th>
+                <th class="py-4 px-4 w-[8%] text-right">Aksi</th>
               </tr>
             </thead>
             <tbody id="desktopTableBody" class="divide-y divide-slate-800/70 text-sm"></tbody>
@@ -384,6 +383,15 @@
               <label class="block text-xs font-semibold text-slate-400 mb-1.5">Developer / Tim Pelaksana</label>
               <input id="editDeveloper" type="text" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none" />
             </div>
+          </div>
+
+          <!-- Kolom Keterangan -->
+          <div>
+            <label class="block text-xs font-semibold text-amber-300 mb-1.5 flex items-center gap-1.5">
+              <i data-lucide="sticky-note" class="w-3.5 h-3.5"></i> Keterangan Proyek (Tampil di Tabel Utama & Spreadsheet)
+            </label>
+            <input id="editKeterangan" type="text" placeholder="Contoh: Menunggu konfirmasi DP, Domain aktif s.d. Des 2027, dll."
+              class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none" />
           </div>
 
           <!-- BAGIAN DINAMIS 1: KOLOM TAMBAHAN -->
@@ -491,6 +499,10 @@
             <label class="block text-xs font-semibold text-slate-400 mb-1">Developer</label>
             <input id="newDev" type="text" value="-" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none" />
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-amber-300 mb-1">Keterangan</label>
+          <input id="newKeterangan" type="text" placeholder="Catatan singkat proyek..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-amber-500 focus:outline-none" />
         </div>
         <div>
           <label class="block text-xs font-semibold text-slate-400 mb-1">Ringkasan Kebutuhan Proyek</label>
@@ -661,6 +673,7 @@
           p.instansi.toLowerCase().includes(q) ||
           p.penanggungJawab.toLowerCase().includes(q) ||
           p.developer.toLowerCase().includes(q) ||
+          (p.keterangan || '').toLowerCase().includes(q) ||
           infoStr.includes(q);
         return matchSt && matchPy && matchCt && matchQ;
       });
@@ -671,7 +684,7 @@
     function renderCustomBadges(infos) {
       if (!infos || infos.length === 0) return '<span class="text-slate-600 italic text-xs">— Belum ada aset / domain —</span>';
       return infos.map(i => `
-        <div class="truncate max-w-[300px] xl:max-w-[380px] flex items-center gap-1.5">
+        <div class="truncate max-w-[260px] xl:max-w-[320px] flex items-center gap-1.5">
           <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0"></span>
           <span class="text-slate-400">${escapeHtml(i.label)}:</span>
           <span class="text-cyan-300 font-semibold">${escapeHtml(i.value || '-')}</span>
@@ -684,39 +697,44 @@
       const mobile = document.getElementById('mobileCardList');
 
       if (list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="py-12 text-center text-slate-400">Tidak ada proyek ditemukan.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="py-12 text-center text-slate-400">Tidak ada proyek ditemukan.</td></tr>';
         mobile.innerHTML = '<div class="glass-panel rounded-2xl p-8 text-center text-slate-400 text-sm">Tidak ada proyek ditemukan.</div>';
         return;
       }
 
       tbody.innerHTML = list.map(p => `
         <tr class="hover:bg-slate-800/35 transition group">
-          <td class="py-4 px-5 align-top whitespace-nowrap">
-            <div class="flex items-center gap-2">
+          <td class="py-4 px-4 align-top whitespace-nowrap">
+            <div class="flex items-center gap-1.5">
               <span class="font-mono-code text-xs font-bold text-emerald-400">${escapeHtml(p.idProyek)}</span>
               ${p.isUrgent ? '<span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 border border-rose-500/30">URGENT</span>' : ''}
             </div>
             <p class="text-xs text-slate-500 mt-1">${escapeHtml(p.tanggalMasuk)}</p>
           </td>
-          <td class="py-4 px-5 align-top">
+          <td class="py-4 px-4 align-top">
             <p class="font-bold text-white group-hover:text-emerald-300 transition">${escapeHtml(p.instansi)}</p>
             <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(p.penanggungJawab)}</p>
             <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">${escapeHtml(p.kategori)}</p>
           </td>
-          <td class="py-4 px-5 align-top text-xs space-y-1">
+          <td class="py-4 px-4 align-top text-xs space-y-1">
             ${renderCustomBadges(p.customInfos)}
           </td>
-          <td class="py-4 px-5 align-top">
+          <td class="py-4 px-4 align-top">
             <span class="inline-block text-xs font-semibold px-2.5 py-1 rounded-full border ${getStatusBadge(p.statusProyek)}">${escapeHtml(p.statusProyek)}</span>
             <p class="text-[11px] text-slate-400 mt-1.5 leading-relaxed">${escapeHtml(p.paketTarget)}</p>
           </td>
-          <td class="py-4 px-5 align-top whitespace-nowrap">
+          <td class="py-4 px-4 align-top whitespace-nowrap">
             <p class="font-bold text-slate-100">${formatRupiah(p.nominalKontrak)}</p>
             <p class="text-[11px] text-rose-400 mt-0.5">Biaya: ${formatRupiah(p.totalPengeluaran || 0)}</p>
             <span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded mt-1 border ${getPayBadge(p.statusPembayaran)}">${escapeHtml(p.statusPembayaran)}</span>
           </td>
-          <td class="py-4 px-5 align-top"><span class="text-xs font-medium text-slate-300">${escapeHtml(p.developer)}</span></td>
-          <td class="py-4 px-5 align-top text-right whitespace-nowrap">
+          <td class="py-4 px-4 align-top"><span class="text-xs font-medium text-slate-300">${escapeHtml(p.developer)}</span></td>
+          <td class="py-4 px-4 align-top">
+            <p class="text-xs ${p.keterangan && p.keterangan !== '-' ? 'text-amber-200/90' : 'text-slate-600 italic'} leading-relaxed whitespace-pre-line">
+              ${escapeHtml(p.keterangan || '-')}
+            </p>
+          </td>
+          <td class="py-4 px-4 align-top text-right whitespace-nowrap">
             <div class="flex items-center justify-end gap-2">
               ${p.noWa && p.noWa !== '-' ? `<a href="${getWaUrl(p)}" target="_blank" class="p-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/25 text-emerald-400 border border-emerald-500/25 transition" title="WhatsApp"><i data-lucide="message-circle" class="w-4 h-4"></i></a>` : ''}
               <button onclick="openEditModal('${escapeHtml(p.idProyek)}')" class="px-3.5 py-2 rounded-xl bg-slate-800/90 hover:bg-emerald-600 text-xs font-semibold text-white border border-slate-700 hover:border-emerald-500 transition">Detail / Edit</button>
@@ -740,6 +758,7 @@
           </div>
           <div class="bg-slate-950/75 rounded-xl p-3 text-xs space-y-1.5 border border-slate-800/80">
             ${renderCustomBadges(p.customInfos)}
+            ${p.keterangan && p.keterangan !== '-' ? `<div class="pt-1.5 border-t border-slate-800/60 text-amber-200/90"><span class="text-slate-400">Ket:</span> ${escapeHtml(p.keterangan)}</div>` : ''}
             <div class="flex justify-between items-center pt-2 border-t border-slate-800/70">
               <div>
                 <span class="font-bold text-emerald-400">${formatRupiah(p.nominalKontrak)}</span>
@@ -844,6 +863,7 @@
       document.getElementById('editStatusBayar').value = p.statusPembayaran;
       document.getElementById('editNominal').value = p.nominalKontrak || 0;
       document.getElementById('editDeveloper').value = p.developer || '-';
+      document.getElementById('editKeterangan').value = (p.keterangan && p.keterangan !== '-') ? p.keterangan : '';
       document.getElementById('editRingkasan').value = p.ringkasanProyek || '';
 
       document.getElementById('customInfoList').innerHTML = '';
@@ -915,6 +935,7 @@
             nominalKontrak: Number(document.getElementById('editNominal').value) || 0,
             statusPembayaran: document.getElementById('editStatusBayar').value,
             developer: document.getElementById('editDeveloper').value,
+            keterangan: document.getElementById('editKeterangan').value.trim() || '-',
             customInfos: collectCustomInfos(),
             customExpenses: collectCustomExpenses(),
             ringkasanProyek: document.getElementById('editRingkasan').value
@@ -958,6 +979,7 @@
             paketTarget: document.getElementById('newPaket').value,
             nominalKontrak: Number(document.getElementById('newNominal').value) || 0,
             developer: document.getElementById('newDev').value,
+            keterangan: document.getElementById('newKeterangan').value.trim() || '-',
             ringkasanProyek: document.getElementById('newRingkasan').value
           })
         });
