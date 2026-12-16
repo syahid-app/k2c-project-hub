@@ -69,7 +69,7 @@
           </div>
           <div>
             <h1 class="text-base font-bold text-white leading-tight">K2C Project Hub</h1>
-            <p class="text-[11px] text-slate-400">K2C KOMPUTINDO • Client Intake & Operations</p>
+            <p class="text-[11px] text-slate-400">K2C KOMPUTINDO • Intake, Infrastruktur & Keuangan</p>
           </div>
         </div>
         <div class="flex items-center gap-2.5">
@@ -90,60 +90,73 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
       <div id="errorBanner" class="hidden mb-6 p-4 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-sm"></div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start justify-between">
           <div>
-            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Total Proyek Masuk</p>
-            <p id="kpiTotal" class="text-2xl font-bold text-white mt-2">0</p>
-            <p class="text-xs text-slate-500 mt-1">Seluruh rekaman intake</p>
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total Proyek</p>
+            <p id="kpiTotal" class="text-2xl font-bold text-white mt-1.5">0</p>
+            <p class="text-[11px] text-slate-500 mt-1">Rekaman intake</p>
           </div>
-          <div class="p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-lg">
-            <i data-lucide="folder-kanban" class="w-5 h-5 text-blue-400"></i>
+          <div class="p-2 bg-blue-500/10 border border-blue-500/20 rounded-lg">
+            <i data-lucide="folder-kanban" class="w-4 h-4 text-blue-400"></i>
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start justify-between">
           <div>
-            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Proyek Mendesak</p>
-            <div class="flex items-center gap-2 mt-2">
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Mendesak</p>
+            <div class="flex items-center gap-1.5 mt-1.5">
               <p id="kpiUrgent" class="text-2xl font-bold text-rose-400">0</p>
-              <span id="urgentBadge" class="hidden text-[10px] font-semibold uppercase px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Prioritas</span>
+              <span id="urgentBadge" class="hidden text-[9px] font-semibold uppercase px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">Urgent</span>
             </div>
-            <p class="text-xs text-slate-500 mt-1">Target &lt; 2 Minggu / Urgent</p>
+            <p class="text-[11px] text-slate-500 mt-1">&lt; 2 Minggu</p>
           </div>
-          <div class="p-2.5 bg-rose-500/10 border border-rose-500/20 rounded-lg">
-            <i data-lucide="flame" class="w-5 h-5 text-rose-400"></i>
-          </div>
-        </div>
-
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
-          <div>
-            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Aktif Dikerjakan</p>
-            <p id="kpiActive" class="text-2xl font-bold text-amber-400 mt-2">0</p>
-            <p class="text-xs text-slate-500 mt-1">Survei, SPK, Dev & UAT</p>
-          </div>
-          <div class="p-2.5 bg-amber-500/10 border border-amber-500/20 rounded-lg">
-            <i data-lucide="activity" class="w-5 h-5 text-amber-400"></i>
+          <div class="p-2 bg-rose-500/10 border border-rose-500/20 rounded-lg">
+            <i data-lucide="flame" class="w-4 h-4 text-rose-400"></i>
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 flex items-start justify-between">
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start justify-between">
           <div>
-            <p class="text-xs font-medium text-slate-400 uppercase tracking-wider">Nilai Kontrak / Masuk</p>
-            <p id="kpiContract" class="text-lg font-bold text-emerald-400 mt-2">Rp 0</p>
-            <p class="text-xs text-slate-400 mt-1">Est. Terbayar: <span id="kpiPaid" class="text-emerald-300 font-medium">Rp 0</span></p>
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Aktif Dikerjakan</p>
+            <p id="kpiActive" class="text-2xl font-bold text-amber-400 mt-1.5">0</p>
+            <p class="text-[11px] text-slate-500 mt-1">Survei, Dev, UAT</p>
           </div>
-          <div class="p-2.5 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
-            <i data-lucide="wallet" class="w-5 h-5 text-emerald-400"></i>
+          <div class="p-2 bg-amber-500/10 border border-amber-500/20 rounded-lg">
+            <i data-lucide="activity" class="w-4 h-4 text-amber-400"></i>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start justify-between">
+          <div>
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Total Kontrak</p>
+            <p id="kpiContract" class="text-base font-bold text-emerald-400 mt-1.5">Rp 0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Masuk: <span id="kpiPaid" class="text-emerald-300 font-medium">Rp 0</span></p>
+          </div>
+          <div class="p-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg">
+            <i data-lucide="wallet" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex items-start justify-between">
+          <div>
+            <p class="text-[11px] font-medium text-slate-400 uppercase tracking-wider">Laba Bersih</p>
+            <p id="kpiProfit" class="text-base font-bold text-cyan-400 mt-1.5">Rp 0</p>
+            <p class="text-[11px] text-slate-400 mt-1">Biaya: <span id="kpiExpense" class="text-rose-300 font-medium">Rp 0</span></p>
+          </div>
+          <div class="p-2 bg-cyan-500/10 border border-cyan-500/20 rounded-lg">
+            <i data-lucide="trending-up" class="w-4 h-4 text-cyan-400"></i>
           </div>
         </div>
       </div>
 
+      <!-- Filter Bar -->
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 mb-6">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
           <div class="md:col-span-5 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-500 absolute left-3.5 top-3"></i>
-            <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Cari ID, Instansi, Penanggung Jawab, Developer..."
+            <input id="searchInput" oninput="applyFilters()" type="text" placeholder="Cari ID, Instansi, Domain, Akun, Developer..."
               class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
           </div>
           <div class="md:col-span-2">
@@ -175,6 +188,7 @@
         </div>
       </div>
 
+      <!-- Desktop Table -->
       <div class="hidden lg:block bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
@@ -182,9 +196,9 @@
               <tr class="bg-slate-950/80 border-b border-slate-800 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                 <th class="py-3.5 px-4">ID & Tanggal</th>
                 <th class="py-3.5 px-4">Klien / Instansi</th>
-                <th class="py-3.5 px-4">Kategori & Paket</th>
+                <th class="py-3.5 px-4">Info & Aset Tambahan</th>
                 <th class="py-3.5 px-4">Status Proyek</th>
-                <th class="py-3.5 px-4">Kontrak & Bayar</th>
+                <th class="py-3.5 px-4">Kontrak & Pengeluaran</th>
                 <th class="py-3.5 px-4">Developer</th>
                 <th class="py-3.5 px-4 text-right">Aksi</th>
               </tr>
@@ -194,6 +208,7 @@
         </div>
       </div>
 
+      <!-- Mobile Card List -->
       <div id="mobileCardList" class="lg:hidden space-y-4"></div>
     </main>
   </div>
@@ -222,7 +237,7 @@
 
       <div class="flex border-b border-slate-800 bg-slate-950/50 px-6">
         <button id="tabManageBtn" onclick="switchTab('manage')" class="flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-emerald-500 text-emerald-400 transition">
-          <i data-lucide="sliders" class="w-4 h-4"></i> Update Manajemen Proyek
+          <i data-lucide="sliders" class="w-4 h-4"></i> Manajemen, Kolom Custom & Biaya
         </button>
         <button id="tabIntakeBtn" onclick="switchTab('intake')" class="flex items-center gap-2 py-3.5 px-4 text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 transition">
           <i data-lucide="file-text" class="w-4 h-4"></i> Detail Lengkap Intake (<span id="intakeCount">0</span>)
@@ -230,7 +245,8 @@
       </div>
 
       <div class="p-6 overflow-y-auto flex-1">
-        <form id="tabManageContent" onsubmit="saveProjectUpdate(event)" class="space-y-4">
+        <form id="tabManageContent" onsubmit="saveProjectUpdate(event)" class="space-y-5">
+          <!-- Status & Nominal Kontrak -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-medium text-slate-400 mb-1.5">Status Proyek</label>
@@ -254,25 +270,74 @@
               </select>
             </div>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label class="block text-xs font-medium text-slate-400 mb-1.5">
                 Nominal Kontrak (Rp) — <span id="nominalPreview" class="text-emerald-400 font-semibold">Rp 0</span>
               </label>
-              <input id="editNominal" oninput="updateNominalPreview()" type="number" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+              <input id="editNominal" oninput="updateCostCalculation()" type="number" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-400 mb-1.5">Developer / Tim Pelaksana</label>
               <input id="editDeveloper" type="text" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
             </div>
           </div>
-          <div>
-            <label class="block text-xs font-medium text-slate-400 mb-1.5">Ringkasan Proyek & Catatan Teknis (Kolom M:N)</label>
-            <textarea id="editRingkasan" rows="6" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-200 leading-relaxed"></textarea>
+
+          <!-- BAGIAN DINAMIS 1: KOLOM TAMBAHAN (DOMAIN, VERCEL, GITHUB, DLL) -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-cyan-400 flex items-center gap-1.5">
+                <i data-lucide="layers" class="w-4 h-4"></i> Kolom Data & Akun (Bisa Tambah / Edit)
+              </h3>
+              <button type="button" onclick="addInfoRow('', '')" class="px-2.5 py-1 rounded-lg bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-xs font-semibold flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Kolom
+              </button>
+            </div>
+            <!-- Tombol Cepat Sekali Klik -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-slate-500 mr-1">Cepat:</span>
+              <button type="button" onclick="addInfoRow('Nama Domain', '')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">+ Nama Domain</button>
+              <button type="button" onclick="addInfoRow('Akun Vercel', '')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">+ Akun Vercel</button>
+              <button type="button" onclick="addInfoRow('Akun GitHub', '')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">+ Akun GitHub</button>
+              <button type="button" onclick="addInfoRow('Akun Database', '')" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">+ Akun Database</button>
+            </div>
+            <div id="customInfoList" class="space-y-2"></div>
           </div>
+
+          <!-- BAGIAN DINAMIS 2: BIAYA PENGELUARAN PROJECT -->
+          <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-rose-400 flex items-center gap-1.5">
+                <i data-lucide="receipt" class="w-4 h-4"></i> Biaya Pengeluaran Project (Bisa Tambah / Edit)
+              </h3>
+              <button type="button" onclick="addExpenseRow('', 0)" class="px-2.5 py-1 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Biaya
+              </button>
+            </div>
+            <!-- Tombol Cepat Sekali Klik -->
+            <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+              <span class="text-slate-500 mr-1">Cepat:</span>
+              <button type="button" onclick="addExpenseRow('Pembelian Domain', 0)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">+ Pembelian Domain</button>
+              <button type="button" onclick="addExpenseRow('Pembelian Akun', 0)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">+ Pembelian Akun</button>
+              <button type="button" onclick="addExpenseRow('Sewa Server', 0)" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300">+ Sewa Server</button>
+            </div>
+            <div id="customExpenseList" class="space-y-2"></div>
+            <div class="pt-2 border-t border-slate-800/80 flex flex-wrap justify-between items-center text-xs gap-2">
+              <span class="text-slate-400">Total Pengeluaran: <strong id="totalExpensePreview" class="text-rose-400">Rp 0</strong></span>
+              <span class="text-slate-400">Estimasi Laba Bersih: <strong id="netProfitPreview" class="text-cyan-400">Rp 0</strong></span>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-slate-400 mb-1.5">Ringkasan Proyek & Catatan Teknis</label>
+            <textarea id="editRingkasan" rows="4" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-sm text-slate-200 leading-relaxed"></textarea>
+          </div>
+
           <div id="saveSuccessMsg" class="hidden text-sm text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3">
             Perubahan berhasil disimpan ke Google Spreadsheet!
           </div>
+
           <div class="pt-2 flex justify-end gap-3">
             <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 text-sm text-slate-300">Batal</button>
             <button type="submit" id="saveBtn" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-sm font-semibold text-white">Simpan Perubahan</button>
@@ -295,40 +360,40 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs text-slate-400 mb-1">Penanggung Jawab & Jabatan *</label>
-            <input id="newPj" required type="text" placeholder="Budi Santoso (Direktur)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <input id="newPj" required type="text" placeholder="Budi Santoso (Direktur)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Instansi / Nama Usaha *</label>
-            <input id="newInstansi" required type="text" placeholder="PT Maju Jaya / Desa..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <input id="newInstansi" required type="text" placeholder="PT Maju Jaya / Desa..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white" />
           </div>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
             <label class="block text-xs text-slate-400 mb-1">No. WhatsApp Klien *</label>
-            <input id="newWa" required type="text" placeholder="081234567890" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <input id="newWa" required type="text" placeholder="081234567890" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Kategori Sistem</label>
-            <input id="newKategori" type="text" value="Website Company Profile" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <input id="newKategori" type="text" value="Website Company Profile" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white" />
           </div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label class="block text-xs text-slate-400 mb-1">Paket & Target Waktu</label>
-            <input id="newPaket" type="text" value="Profesional | 2 Minggu" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <label class="block text-xs text-slate-400 mb-1">Paket & Target</label>
+            <input id="newPaket" type="text" value="Profesional | 2 Minggu" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white" />
           </div>
           <div>
             <label class="block text-xs text-slate-400 mb-1">Nominal Kontrak (Rp)</label>
-            <input id="newNominal" type="number" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
+            <input id="newNominal" type="number" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Developer</label>
+            <input id="newDev" type="text" value="-" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white" />
           </div>
         </div>
         <div>
-          <label class="block text-xs text-slate-400 mb-1">Developer / Tim Pelaksana</label>
-          <input id="newDev" type="text" value="-" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white" />
-        </div>
-        <div>
           <label class="block text-xs text-slate-400 mb-1">Ringkasan Kebutuhan Proyek</label>
-          <textarea id="newRingkasan" rows="3" placeholder="Catatan ruang lingkup proyek..." class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white"></textarea>
+          <textarea id="newRingkasan" rows="3" placeholder="Catatan ruang lingkup proyek... (Kolom & biaya tambahan bisa ditambah di Detail/Edit setelah dibuat)" class="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-sm text-white"></textarea>
         </div>
         <div class="pt-2 flex justify-end gap-3">
           <button type="button" onclick="closeNewModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-sm text-slate-300">Batal</button>
@@ -403,6 +468,8 @@
           document.getElementById('kpiActive').textContent = json.kpi.activeProjects;
           document.getElementById('kpiContract').textContent = formatRupiah(json.kpi.totalContractValue);
           document.getElementById('kpiPaid').textContent = formatRupiah(json.kpi.totalPaidOrDpValue);
+          document.getElementById('kpiExpense').textContent = formatRupiah(json.kpi.totalExpenseValue || 0);
+          document.getElementById('kpiProfit').textContent = formatRupiah(json.kpi.netProfitValue || 0);
 
           if (json.kpi.urgentProjects > 0) {
             document.getElementById('urgentBadge').classList.remove('hidden');
@@ -417,7 +484,7 @@
           errBanner.classList.remove('hidden');
         }
       } catch (e) {
-        errBanner.textContent = 'Gagal terhubung ke GAS API. Pastikan URL Deployment Web App sudah benar.';
+        errBanner.textContent = 'Gagal terhubung ke GAS API. Pastikan GAS sudah di-deploy ulang ke versi terbaru.';
         errBanner.classList.remove('hidden');
       } finally {
         icon.classList.remove('animate-spin');
@@ -468,15 +535,27 @@
         const matchSt = st === 'ALL' || p.statusProyek === st;
         const matchPy = py === 'ALL' || p.statusPembayaran === py;
         const matchCt = ct === 'ALL' || p.kategori === ct;
+        const infoStr = (p.customInfos || []).map(i => `${i.label} ${i.value}`).join(' ').toLowerCase();
         const matchQ = !q ||
           p.idProyek.toLowerCase().includes(q) ||
           p.instansi.toLowerCase().includes(q) ||
           p.penanggungJawab.toLowerCase().includes(q) ||
-          p.developer.toLowerCase().includes(q);
+          p.developer.toLowerCase().includes(q) ||
+          infoStr.includes(q);
         return matchSt && matchPy && matchCt && matchQ;
       });
 
       renderProjects(filtered);
+    }
+
+    function renderCustomBadges(infos) {
+      if (!infos || infos.length === 0) return '<span class="text-slate-500 italic">Belum ada kolom tambahan</span>';
+      return infos.map(i => `
+        <div class="truncate max-w-[210px]">
+          <span class="text-slate-400">${escapeHtml(i.label)}:</span>
+          <span class="text-cyan-300 font-medium">${escapeHtml(i.value || '-')}</span>
+        </div>
+      `).join('');
     }
 
     function renderProjects(list) {
@@ -501,18 +580,19 @@
           <td class="py-4 px-4 align-top">
             <p class="font-semibold text-white">${escapeHtml(p.instansi)}</p>
             <p class="text-xs text-slate-400 mt-0.5">${escapeHtml(p.penanggungJawab)}</p>
-            <p class="text-xs font-mono text-slate-500 mt-0.5">${escapeHtml(p.noWa)}</p>
+            <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(p.kategori)}</p>
           </td>
-          <td class="py-4 px-4 align-top max-w-xs">
-            <p class="text-xs font-medium text-slate-200">${escapeHtml(p.kategori)}</p>
-            <p class="text-xs text-slate-400 mt-1">${escapeHtml(p.paketTarget)}</p>
+          <td class="py-4 px-4 align-top text-xs space-y-1">
+            ${renderCustomBadges(p.customInfos)}
           </td>
           <td class="py-4 px-4 align-top">
             <span class="inline-block text-xs font-medium px-2.5 py-1 rounded-full border ${getStatusBadge(p.statusProyek)}">${escapeHtml(p.statusProyek)}</span>
+            <p class="text-[11px] text-slate-400 mt-1.5">${escapeHtml(p.paketTarget)}</p>
           </td>
           <td class="py-4 px-4 align-top">
             <p class="font-semibold text-slate-200">${formatRupiah(p.nominalKontrak)}</p>
-            <span class="inline-block text-[11px] font-medium px-2 py-0.5 rounded mt-1 border ${getPayBadge(p.statusPembayaran)}">${escapeHtml(p.statusPembayaran)}</span>
+            <p class="text-[11px] text-rose-400 mt-0.5">Biaya: ${formatRupiah(p.totalPengeluaran || 0)}</p>
+            <span class="inline-block text-[10px] font-medium px-2 py-0.5 rounded mt-1 border ${getPayBadge(p.statusPembayaran)}">${escapeHtml(p.statusPembayaran)}</span>
           </td>
           <td class="py-4 px-4 align-top"><span class="text-xs text-slate-300">${escapeHtml(p.developer)}</span></td>
           <td class="py-4 px-4 align-top text-right">
@@ -538,10 +618,12 @@
             <span class="text-[11px] font-medium px-2.5 py-1 rounded-full border shrink-0 ${getStatusBadge(p.statusProyek)}">${escapeHtml(p.statusProyek)}</span>
           </div>
           <div class="bg-slate-950/70 rounded-xl p-3 text-xs space-y-1.5 border border-slate-800/80">
-            <div class="flex justify-between"><span class="text-slate-500">Kategori:</span><span class="text-slate-200 font-medium text-right">${escapeHtml(p.kategori)}</span></div>
-            <div class="flex justify-between"><span class="text-slate-500">Paket & Target:</span><span class="text-slate-300 text-right">${escapeHtml(p.paketTarget)}</span></div>
-            <div class="flex justify-between items-center pt-1 border-t border-slate-800/60">
-              <span class="font-semibold text-emerald-400">${formatRupiah(p.nominalKontrak)}</span>
+            ${renderCustomBadges(p.customInfos)}
+            <div class="flex justify-between items-center pt-1.5 border-t border-slate-800/60">
+              <div>
+                <span class="font-semibold text-emerald-400">${formatRupiah(p.nominalKontrak)}</span>
+                <span class="text-[11px] text-rose-400 block">Biaya: ${formatRupiah(p.totalPengeluaran || 0)}</span>
+              </div>
               <span class="text-[10px] px-2 py-0.5 rounded border ${getPayBadge(p.statusPembayaran)}">${escapeHtml(p.statusPembayaran)}</span>
             </div>
           </div>
@@ -556,6 +638,75 @@
       `).join('');
 
       lucide.createIcons();
+    }
+
+    // ==================== FUNGSI TAMBAH / EDIT / HAPUS BARIS DINAMIS ====================
+    function addInfoRow(label = '', value = '') {
+      const container = document.getElementById('customInfoList');
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2 info-row';
+      row.innerHTML = `
+        <input type="text" placeholder="Nama Kolom (mis: Domain)" value="${escapeHtml(label)}"
+          class="w-2/5 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white info-label focus:outline-none focus:border-cyan-500" />
+        <input type="text" placeholder="Isi / Keterangan" value="${escapeHtml(value)}"
+          class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white info-value focus:outline-none focus:border-cyan-500" />
+        <button type="button" onclick="this.parentElement.remove()" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition" title="Hapus Baris">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        </button>
+      `;
+      container.appendChild(row);
+      lucide.createIcons();
+    }
+
+    function addExpenseRow(label = '', amount = 0) {
+      const container = document.getElementById('customExpenseList');
+      const row = document.createElement('div');
+      row.className = 'flex items-center gap-2 expense-row';
+      row.innerHTML = `
+        <input type="text" placeholder="Nama Biaya (mis: Sewa Server)" value="${escapeHtml(label)}"
+          class="flex-1 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white expense-label focus:outline-none focus:border-rose-500" />
+        <input type="number" placeholder="Nominal Rp" value="${Number(amount) || 0}" oninput="updateCostCalculation()"
+          class="w-36 bg-slate-900 border border-slate-800 rounded-lg px-3 py-2 text-xs text-white expense-amount focus:outline-none focus:border-rose-500" />
+        <button type="button" onclick="this.parentElement.remove(); updateCostCalculation();" class="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/20 text-slate-400 hover:text-rose-400 transition" title="Hapus Biaya">
+          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+        </button>
+      `;
+      container.appendChild(row);
+      updateCostCalculation();
+      lucide.createIcons();
+    }
+
+    function collectCustomInfos() {
+      const rows = document.querySelectorAll('#customInfoList .info-row');
+      const result = [];
+      rows.forEach(r => {
+        const label = r.querySelector('.info-label').value.trim();
+        const value = r.querySelector('.info-value').value.trim();
+        if (label || value) result.push({ label: label || 'Info', value });
+      });
+      return result;
+    }
+
+    function collectCustomExpenses() {
+      const rows = document.querySelectorAll('#customExpenseList .expense-row');
+      const result = [];
+      rows.forEach(r => {
+        const label = r.querySelector('.expense-label').value.trim();
+        const amount = Number(r.querySelector('.expense-amount').value) || 0;
+        if (label || amount > 0) result.push({ label: label || 'Biaya Lain', amount });
+      });
+      return result;
+    }
+
+    function updateCostCalculation() {
+      const nominal = Number(document.getElementById('editNominal').value) || 0;
+      const expenses = collectCustomExpenses();
+      const totalBiaya = expenses.reduce((sum, item) => sum + item.amount, 0);
+      const laba = nominal - totalBiaya;
+
+      document.getElementById('nominalPreview').textContent = formatRupiah(nominal);
+      document.getElementById('totalExpensePreview').textContent = formatRupiah(totalBiaya);
+      document.getElementById('netProfitPreview').textContent = formatRupiah(laba);
     }
 
     function openEditModal(idProyek) {
@@ -574,7 +725,15 @@
       document.getElementById('editNominal').value = p.nominalKontrak || 0;
       document.getElementById('editDeveloper').value = p.developer || '-';
       document.getElementById('editRingkasan').value = p.ringkasanProyek || '';
-      updateNominalPreview();
+
+      // Render baris dinamis Info & Biaya yang sudah tersimpan
+      document.getElementById('customInfoList').innerHTML = '';
+      (p.customInfos || []).forEach(item => addInfoRow(item.label, item.value));
+
+      document.getElementById('customExpenseList').innerHTML = '';
+      (p.customExpenses || []).forEach(item => addExpenseRow(item.label, item.amount));
+
+      updateCostCalculation();
 
       const details = p.intakeDetails || [];
       document.getElementById('intakeCount').textContent = details.length;
@@ -591,6 +750,7 @@
       document.getElementById('saveSuccessMsg').classList.add('hidden');
       switchTab('manage');
       document.getElementById('editModal').classList.remove('hidden');
+      lucide.createIcons();
     }
 
     function closeEditModal() {
@@ -617,11 +777,6 @@
       }
     }
 
-    function updateNominalPreview() {
-      const val = Number(document.getElementById('editNominal').value) || 0;
-      document.getElementById('nominalPreview').textContent = formatRupiah(val);
-    }
-
     async function saveProjectUpdate(e) {
       e.preventDefault();
       if (!currentEditingId) return;
@@ -641,6 +796,8 @@
             nominalKontrak: Number(document.getElementById('editNominal').value) || 0,
             statusPembayaran: document.getElementById('editStatusBayar').value,
             developer: document.getElementById('editDeveloper').value,
+            customInfos: collectCustomInfos(),
+            customExpenses: collectCustomExpenses(),
             ringkasanProyek: document.getElementById('editRingkasan').value
           })
         });
